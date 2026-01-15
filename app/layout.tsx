@@ -19,6 +19,8 @@ export const metadata: Metadata = {
   description: "Personal portfolio of Krish Adhikari",
 };
 
+export const dynamic = "force-dynamic";
+
 export default function RootLayout({
   children,
 }: Readonly<{

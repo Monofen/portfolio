@@ -3,7 +3,6 @@
 import { useState } from "react";
 import Link from "next/link";
 import { Bars3Icon, XMarkIcon, SunIcon, MoonIcon } from "@heroicons/react/24/outline";
-import { useTheme } from "next-themes"; // Wait, next-themes not installed? Simple local state for demo.
 
 export default function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
