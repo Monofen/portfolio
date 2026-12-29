@@ -1,9 +1,17 @@
-Hello world!
+# Hey, I'm Krish Adhikari! 👋
 
-This is Krish Adhikari😀
+Welcome to my portfolio repository!
 
-You are reading my portfolio repo README file.
-To contact me, please use the following contact info:
-Email: krishadhikari098@gmail.com
-Instagram: @krishadhikari_10
-Website: krishadhikari.com.np
+I'm a developer who enjoys building things, exploring new technologies, and turning ideas into functional projects.
+
+This repository contains the source code for my personal portfolio website, where you can explore my work, projects, and more.
+
+### 🌐 Connect with me
+
+- **Website:** [krishadhikari.com.np](https://krishadhikari.com.np)
+- **Email:** [krishadhikari098@gmail.com](mailto:krishadhikari098@gmail.com)
+- **Instagram:** [@krishadhikari_10](https://instagram.com/krishadhikari_10)
+
+---
+
+Thanks for stopping by! 😊
