@@ -2,16 +2,10 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { Bars3Icon, XMarkIcon, SunIcon, MoonIcon } from "@heroicons/react/24/outline";
+import { Bars3Icon, XMarkIcon } from "@heroicons/react/24/outline";
 
 export default function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [darkMode, setDarkMode] = useState(false); // Simple toggle (add next-themes for persistence if needed)
-
-  /*const toggleDarkMode = () => {
-    setDarkMode(!darkMode);
-    document.documentElement.classList.toggle("dark");
-  };*/
 
   const navLinks = [
     { name: "Home", href: "#home" },
@@ -20,6 +14,7 @@ export default function Header() {
     { name: "Skills", href: "#skills" },
     { name: "Projects", href: "#projects" },
     { name: "Aspiration", href: "#aspiration" },
+    { name: "Languages", href: "#languages" },
     { name: "Contact", href: "#contact" },
   ];
 
@@ -29,7 +24,7 @@ export default function Header() {
         <h1 className="text-2xl font-bold">Krish Adhikari</h1>
 
         {/* Desktop Nav */}
-        <nav className="hidden md:flex space-x-8">
+        <nav className="hidden md:flex items-center gap-5 lg:gap-7">
           {navLinks.map((link) => (
             <Link key={link.name} href={link.href} className="hover:text-blue-600 dark:hover:text-blue-400 transition">
               {link.name}

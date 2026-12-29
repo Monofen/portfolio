@@ -1,22 +1,13 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono, Inter } from "next/font/google";
+import { Inter } from "next/font/google";
 import "./globals.css";
 
 const inter = Inter({ subsets: ["latin"] });
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
-
 export const metadata: Metadata = {
-  title: "Krish Adhikari | Portfolio",
-  description: "Personal portfolio of Krish Adhikari",
+  title: "Krish Adhikari | Computing Student & Developer",
+  description:
+    "Portfolio of Krish Adhikari, a computing student and full-stack developer focused on web and desktop applications.",
 };
 
 export const dynamic = "force-dynamic";

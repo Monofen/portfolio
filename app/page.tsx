@@ -4,6 +4,7 @@ import { motion } from "framer-motion";
 import Header from "@/components/Header";
 import { ArrowDownTrayIcon, ArrowUpIcon } from "@heroicons/react/24/outline";
 import { useEffect, useState } from "react";
+import Image from "next/image";
 
 export default function Home() {
   const [showBackToTop, setShowBackToTop] = useState(false);
@@ -30,10 +31,10 @@ export default function Home() {
             className="text-center md:text-left"
           >
             <h2 className="text-5xl md:text-7xl font-bold mb-4">
-              Hi, I'm Krish Adhikari
+              Hi, I&apos;m Krish Adhikari
             </h2>
-            <p className="text-xl mb-8">
-              BSc (Hons) Computing Student | Backend-Focused Developer
+            <p className="text-xl mb-8 text-gray-600 dark:text-gray-300">
+              BSc (Hons) Computing Student | Full-Stack Developer
             </p>
 
             <div className="flex gap-4 justify-center md:justify-start">
@@ -48,6 +49,9 @@ export default function Home() {
               <a href="https://github.com/Monofen" target="_blank" rel="noopener">
                 GitHub
               </a>
+              <a href="mailto:krishadhikari098@gmail.com">
+                Email
+              </a>
             </div>
           </motion.div>
 
@@ -56,9 +60,11 @@ export default function Home() {
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.8 }}
           >
-            <img
+            <Image
               src="/images/Krish_adhikari.jpg"
               alt="Krish Adhikari"
+              width={320}
+              height={320}
               className="rounded-full w-80 h-80 object-cover border-8 border-blue-500 shadow-2xl"
             />
           </motion.div>
@@ -70,11 +76,10 @@ export default function Home() {
             About Me
           </motion.h2>
           <motion.p className="text-lg max-w-3xl mx-auto text-center">
-            Highly motivated and detail-oriented BSc (Hons) Computing student with
-            a strong passion for software development. Experienced in building
-            web applications using Django and Flask, with a solid foundation in
-            Python, Java, and C++. Eager to apply academic knowledge and technical
-            skills to real-world software problems.
+            Motivated BSc (Hons) Computing student with a strong interest in
+            software development. I build web applications and desktop software
+            using Laravel, React, Django, Flask, C#/.NET, and WPF, with experience
+            in relational databases, CSV processing, and practical problem solving.
           </motion.p>
         </section>
 
@@ -115,26 +120,33 @@ export default function Home() {
         {/* Skills */}
         <section id="skills" className="py-20">
           <h2 className="text-4xl font-bold text-center mb-12">Skills</h2>
-          <div className="flex flex-wrap gap-4 justify-center max-w-5xl mx-auto">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 max-w-5xl mx-auto">
             {[
-              "Django",
-              "Flask",
-              "Python (Pandas, NumPy)",
-              "Java",
-              "C / C++",
-              "HTML / CSS",
-              "SQL",
-              "MongoDB",
-              "Git & GitHub",
-              "Problem Solving",
-              "Teamwork",
-            ].map((skill) => (
-              <span
-                key={skill}
-                className="px-5 py-2 bg-blue-100 dark:bg-blue-900 rounded-full text-blue-800 dark:text-blue-200 text-sm"
+              ["Programming", ["C#", "C++", "Java", "Python", "PHP"]],
+              ["Web Development", ["Laravel", "React", "Django", "Flask", "HTML", "CSS"]],
+              ["Desktop Development", [".NET", "WPF"]],
+              ["Databases", ["Oracle Database", "SQL", "MongoDB"]],
+              ["Tools", ["Git", "GitHub", "Visual Studio"]],
+              ["Other", ["CSV Processing", "Database Management", "Problem Solving", "Teamwork"]],
+            ].map(([category, items]) => (
+              <div
+                key={category as string}
+                className="bg-white dark:bg-gray-900 border border-gray-200 dark:border-gray-700 p-6 rounded-xl shadow-sm"
               >
-                {skill}
-              </span>
+                <h3 className="font-semibold text-lg mb-4 text-blue-600">
+                  {category as string}
+                </h3>
+                <div className="flex flex-wrap gap-2">
+                  {(items as string[]).map((skill) => (
+                    <span
+                      key={skill}
+                      className="px-3 py-1.5 bg-blue-100 dark:bg-blue-900 rounded-full text-blue-800 dark:text-blue-200 text-sm"
+                    >
+                      {skill}
+                    </span>
+                  ))}
+                </div>
+              </div>
             ))}
           </div>
         </section>
@@ -143,50 +155,93 @@ export default function Home() {
         <section id="projects" className="py-20 bg-gray-100 dark:bg-gray-800 px-5 -mx-5">
           <h2 className="text-4xl font-bold text-center mb-12">Projects</h2>
 
-          <div className="grid md:grid-cols-3 gap-8">
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
             {/* Project 1 */}
             <div className="bg-white dark:bg-gray-900 rounded-lg shadow p-6">
               <h3 className="text-2xl font-semibold text-blue-600">
-                E-commerce Store (Django)
+                StarMap Application
               </h3>
               <p className="mt-2">
-                Online storefront with product listings, user authentication,
-                cart, and backend logic.
+                WPF desktop application for loading and managing astronomical
+                star data, featuring structured data models and CSV loading for
+                a 2,000-record dataset.
               </p>
-              <a
-                href="https://github.com/Monofen/Ecommerce-test-site-using-django"
-                target="_blank"
-                className="mt-4 inline-block text-blue-600"
-              >
-                View on GitHub →
-              </a>
+              <p className="mt-4 text-sm font-medium text-gray-500 dark:text-gray-400">
+                C# / .NET / WPF
+              </p>
             </div>
 
             {/* Project 2 */}
             <div className="bg-white dark:bg-gray-900 rounded-lg shadow p-6">
               <h3 className="text-2xl font-semibold text-blue-600">
-                Invoice System (C++)
+                E-commerce Website
               </h3>
               <p className="mt-2">
-                Console-based invoice generator using file handling.
+                Full-stack e-commerce website with Laravel backend, React
+                frontend, and a locally configured Oracle Database.
+              </p>
+              <p className="mt-4 text-sm font-medium text-gray-500 dark:text-gray-400">
+                Laravel / React / Oracle
+              </p>
+            </div>
+
+            {/* Project 3 */}
+            <div className="bg-white dark:bg-gray-900 rounded-lg shadow p-6">
+              <h3 className="text-2xl font-semibold text-blue-600">
+                E-commerce Store
+              </h3>
+              <p className="mt-2">
+                Django storefront with product listings, user authentication,
+                cart functionality, and backend logic.
               </p>
               <a
-                href="https://github.com/Monofen/Invoice-using-c-and-file-handeling"
+                href="https://github.com/Monofen/Ecommerce-test-site-using-django"
                 target="_blank"
+                rel="noopener noreferrer"
                 className="mt-4 inline-block text-blue-600"
               >
                 View on GitHub →
               </a>
             </div>
 
-            {/* Project 3 */}
             <div className="bg-white dark:bg-gray-900 rounded-lg shadow p-6">
               <h3 className="text-2xl font-semibold text-blue-600">
-                Academic Projects
+                File Manipulator
               </h3>
               <p className="mt-2">
-                Flask file manipulation tool and Java graphics manipulation
-                project (private repositories as per academic requirements).
+                Flask web utility for uploading, processing, and manipulating files.
+              </p>
+              <p className="mt-4 text-sm font-medium text-gray-500 dark:text-gray-400">
+                Python / Flask
+              </p>
+            </div>
+
+            <div className="bg-white dark:bg-gray-900 rounded-lg shadow p-6">
+              <h3 className="text-2xl font-semibold text-blue-600">
+                Invoice System
+              </h3>
+              <p className="mt-2">
+                Console-based invoice generator with file-handling functionality.
+              </p>
+              <a
+                href="https://github.com/Monofen/Invoice-using-c-and-file-handeling"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="mt-4 inline-block text-blue-600"
+              >
+                View on GitHub →
+              </a>
+            </div>
+
+            <div className="bg-white dark:bg-gray-900 rounded-lg shadow p-6">
+              <h3 className="text-2xl font-semibold text-blue-600">
+                Graphics Manipulation
+              </h3>
+              <p className="mt-2">
+                Java application implementing visual rendering and modification features.
+              </p>
+              <p className="mt-4 text-sm font-medium text-gray-500 dark:text-gray-400">
+                Java
               </p>
             </div>
           </div>
@@ -196,9 +251,19 @@ export default function Home() {
         <section id="aspiration" className="py-20">
           <h2 className="text-4xl font-bold text-center mb-12">My Aspiration</h2>
           <p className="text-lg max-w-3xl mx-auto text-center">
-            To grow as a professional software developer by applying strong
-            backend, database, and system logic skills to real-world problems,
-            while continuously learning and adapting to modern technologies.
+            To grow as a software developer by taking on challenges, solving
+            practical problems, and developing new skills across web, desktop,
+            database, and backend technologies.
+          </p>
+        </section>
+
+        {/* Languages */}
+        <section id="languages" className="py-20">
+          <h2 className="text-4xl font-bold text-center mb-8">Languages</h2>
+          <p className="text-center text-lg text-gray-600 dark:text-gray-300">
+            Nepali <span className="mx-3 text-blue-600">•</span>
+            English <span className="mx-3 text-blue-600">•</span>
+            Hindi
           </p>
         </section>
 
@@ -216,7 +281,7 @@ export default function Home() {
 
       <footer className="py-8 bg-gray-900 text-white text-center">
         <p>&copy; {new Date().getFullYear()} Krish Adhikari</p>
-        <p className="mt-2">Backend-focused Computing Student</p>
+        <p className="mt-2">Full-Stack & Desktop Developer</p>
       </footer>
 
       {showBackToTop && (
